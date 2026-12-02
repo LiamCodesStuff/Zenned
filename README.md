@@ -1,2 +1,2 @@
 # Zenned
-A Local File Music Player. 
+A Local MP3 File Music Player. 
