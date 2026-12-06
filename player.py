@@ -1,5 +1,4 @@
 import pygame
-
 pygame.mixer.init()
 
 def play(song_path):
@@ -14,3 +13,6 @@ def unpause():
 
 def stop():
     pygame.mixer.music.stop()
+
+def set_volume(level):
+    pygame.mixer.music.set_volume(level)    
