@@ -1,30 +1,38 @@
-import pygame
-from mutagen.mp3 import MP3
-pygame.mixer.init()
+import vlc
+
+# Create one player instance
+instance = vlc.Instance()
+player = instance.media_player_new()
 
 def play(song_path):
-    pygame.mixer.music.load(song_path)
-    pygame.mixer.music.play()
+    media = instance.media_new(song_path)
+    player.set_media(media)
+    player.play()
 
 def pause():
-    pygame.mixer.music.pause()
+    player.pause()
 
 def unpause():
-    pygame.mixer.music.unpause()
+    player.pause()  # VLC pause toggles
 
 def stop():
-    pygame.mixer.music.stop()
+    player.stop()
 
 def set_volume(level):
-    pygame.mixer.music.set_volume(level)
+    # level: 0.0 to 1.0
+    player.audio_set_volume(int(level * 100))
 
-def get_length(song_path):
-    audio = MP3(song_path)
-    return audio.info.length
-
-def seek(song_path, seconds):
-    pygame.mixer.music.load(song_path)
-    pygame.mixer.music.play(start=seconds)
+def get_length():
+    # Returns length in seconds
+    length = player.get_length()  # milliseconds
+    return length / 1000 if length > 0 else 0
 
 def get_pos():
-    return pygame.mixer.music.get_pos() / 1000 
+    # Returns current position in seconds
+    return player.get_time() / 1000
+
+def seek(seconds):
+    player.set_time(int(seconds * 1000))  # milliseconds
+
+def is_playing():
+    return player.is_playing()

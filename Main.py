@@ -3,7 +3,6 @@ from tkinter import Listbox
 import os
 import library
 import player
-import pygame
 
 BG = "#0f0f0f"
 CARD = "#1a1a1a"
@@ -50,33 +49,26 @@ progress = tk.Scale(
 )
 progress.pack(fill="x", padx=40, pady=5)
 
-ignore_updates = 0
-
 def on_seek_start(event):
     global is_seeking
     is_seeking = True
 
 def on_seek_end(event):
-    global is_seeking, ignore_updates
-    if current_song_path and song_length > 0:
-        seek_time = progress.get()
-        player.seek(current_song_path, seek_time)
-        ignore_updates = 4  # skip a few updates so it doesn't snap back
+    global is_seeking
+    if song_length > 0:
+        player.seek(progress.get())
     is_seeking = False
 
 progress.bind("<ButtonPress-1>", on_seek_start)
 progress.bind("<ButtonRelease-1>", on_seek_end)
 
 def update_progress():
-    global ignore_updates
-    if ignore_updates > 0:
-        ignore_updates -= 1
-    elif not is_seeking and pygame.mixer.music.get_busy() and song_length > 0:
+    if not is_seeking and player.is_playing() and song_length > 0:
         current = player.get_pos()
         if current >= 0:
             progress.set(min(current, song_length))
     root.after(500, update_progress)
-    
+
 # --- Controls ---
 def play_selected():
     global current_song_path, song_length, is_paused
@@ -85,22 +77,23 @@ def play_selected():
         song_name = listbox.get(selected[0])
         current_song_path = os.path.join(MUSIC_FOLDER, song_name)
         player.play(current_song_path)
-        song_length = player.get_length(current_song_path)
-        progress.config(to=max(song_length, 1))
-        progress.set(0)
+        # Wait a moment for VLC to load length
+        root.after(300, lambda: update_length())
         is_paused = False
         pause_btn.config(text="Pause")
 
+def update_length():
+    global song_length
+    song_length = player.get_length()
+    if song_length > 0:
+        progress.config(to=song_length)
+        progress.set(0)
+
 def toggle_pause():
     global is_paused
-    if is_paused:
-        player.unpause()
-        is_paused = False
-        pause_btn.config(text="Pause")
-    else:
-        player.pause()
-        is_paused = True
-        pause_btn.config(text="Unpause")
+    player.pause()
+    is_paused = not is_paused
+    pause_btn.config(text="Unpause" if is_paused else "Pause")
 
 def stop_song():
     global is_paused, song_length
