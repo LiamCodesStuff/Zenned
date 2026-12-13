@@ -104,3 +104,7 @@ By default, Zenned looks for songs in your `Music` folder (`~/Music`, which is `
 A folder given on the command line is used first, then `ZENNED_MUSIC`, then the `MUSIC_FOLDER` setting.
 
 If the folder doesn't exist or has no MP3 files, the song list shows a message telling you so.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
