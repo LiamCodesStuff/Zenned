@@ -1,9 +1,7 @@
 import os
 
-
 def get_songs(folder):
     songs = []
-    # Don't crash if the folder is missing or can't be read
     if not os.path.isdir(folder):
         print(f"Music folder not found: {folder}")
         return songs
@@ -18,7 +16,7 @@ def get_songs(folder):
         if file.lower().endswith(".mp3"):
             songs.append(file)
 
-    songs.sort(key=str.lower)  # show songs in alphabetical order
+    songs.sort(key=str.lower)  
 
     if songs:
         print(f"Found {len(songs)} MP3 file(s):")
