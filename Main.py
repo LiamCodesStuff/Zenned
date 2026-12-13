@@ -35,13 +35,11 @@ listbox.pack(pady=10, padx=20, fill="both", expand=True)
 for song in songs:
     listbox.insert(tk.END, song)
 
-# --- State ---
 current_song_path = None
 song_length = 0
 is_seeking = False
 is_paused = False
 
-# --- Progress bar ---
 progress = tk.Scale(
     root, from_=0, to=100, orient="horizontal", showvalue=0,
     bg=BG, fg=FG_DIM, troughcolor="#333333",
@@ -67,9 +65,21 @@ def update_progress():
         current = player.get_pos()
         if current >= 0:
             progress.set(min(current, song_length))
+            current_str = format_time(current)
+            total_str = format_time(song_length)
+            time_label.config(text=f"{current_str} / {total_str}")
     root.after(500, update_progress)
+    
+time_label = tk.Label(root, text="0:00 / 0:00", bg=BG, fg=FG_DIM, font=("Segoe UI", 9))
+time_label.pack(pady=(0, 5))
 
-# --- Controls ---
+def format_time(seconds):
+    if seconds < 0:
+        seconds = 0
+    mins = int(seconds // 60)
+    secs = int(seconds % 60)
+    return f"{mins}:{secs:02d}"
+
 def play_selected():
     global current_song_path, song_length, is_paused
     selected = listbox.curselection()
@@ -81,6 +91,7 @@ def play_selected():
         root.after(300, lambda: update_length())
         is_paused = False
         pause_btn.config(text="Pause")
+        time_label.config(text="0:00 / 0:00")
 
 def update_length():
     global song_length
@@ -102,6 +113,7 @@ def stop_song():
     pause_btn.config(text="Pause")
     progress.set(0)
     song_length = 0
+    time_label.config(text="0:00 / 0:00")
 
 btn_frame = tk.Frame(root, bg=BG)
 btn_frame.pack(pady=10)
@@ -118,7 +130,6 @@ pause_btn = tk.Button(btn_frame, text="Pause", command=toggle_pause, **btn_style
 pause_btn.pack(side="left", padx=5)
 tk.Button(btn_frame, text="Stop", command=stop_song, **btn_style).pack(side="left", padx=5)
 
-# --- Volume ---
 def on_volume_change(val):
     player.set_volume(float(val) / 100)
 
