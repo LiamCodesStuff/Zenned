@@ -3,8 +3,6 @@ try:
     instance = vlc.Instance()
     player = instance.media_player_new() if instance is not None else None
 except (Exception, SystemExit):
-    # python-vlc raises errors or calls sys.exit() when VLC isn't installed.
-    # Main.py checks VLC_AVAILABLE and shows a friendly message instead.
     vlc = None
     instance = None
     player = None
@@ -43,5 +41,4 @@ def is_playing():
     return player.is_playing()
 
 def can_pause():
-    # True only while a song is playing or paused
     return player.get_state() in (vlc.State.Playing, vlc.State.Paused)
