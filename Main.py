@@ -14,12 +14,13 @@ root.title("Zenned")
 root.geometry("500x550")
 root.configure(bg=BG)
 
-title = tk.Label(root, text="Zenned", font=("Segoe UI", 18, "bold"), bg=BG, fg=FG)
-title.pack(pady=(15, 5))
+title = tk.Label(root, text="Zenned", font=("Inter", 18, "bold"), bg=BG, fg=FG)
+title.pack(pady=(20, 2))
 
-subtitle = tk.Label(root, text="Good morning Liam!", font=("Segoe UI", 12), bg=BG, fg=FG_DIM)
-subtitle.pack(pady=(0, 10))
+subtitle = tk.Label(root, text="An MP3 music player", font=("Inter", 12), bg=BG, fg=FG)
+subtitle.pack(pady=(0, 15))
 
+#Change this to the folder where you have your songs 
 MUSIC_FOLDER = "/home/liam/Music/MP3"
 songs = library.get_songs(MUSIC_FOLDER)
 
@@ -27,7 +28,7 @@ listbox = Listbox(
     root, width=50, height=12,
     bg=CARD, fg=FG,
     selectbackground="#333333", selectforeground=FG,
-    font=("Segoe UI", 10), relief="flat",
+    font=("Inter", 10), relief="flat",
     highlightthickness=0, activestyle="none"
 )
 listbox.pack(pady=10, padx=20, fill="both", expand=True)
@@ -70,7 +71,7 @@ def update_progress():
             time_label.config(text=f"{current_str} / {total_str}")
     root.after(500, update_progress)
     
-time_label = tk.Label(root, text="0:00 / 0:00", bg=BG, fg=FG_DIM, font=("Segoe UI", 9))
+time_label = tk.Label(root, text="0:00 / 0:00", bg=BG, fg=FG_DIM, font=("Inter", 9))
 time_label.pack(pady=(0, 5))
 
 def format_time(seconds):
@@ -87,7 +88,6 @@ def play_selected():
         song_name = listbox.get(selected[0])
         current_song_path = os.path.join(MUSIC_FOLDER, song_name)
         player.play(current_song_path)
-        # Wait a moment for VLC to load length
         root.after(300, lambda: update_length())
         is_paused = False
         pause_btn.config(text="Pause")
@@ -121,7 +121,7 @@ btn_frame.pack(pady=10)
 btn_style = {
     "bg": "#2a2a2a", "fg": FG,
     "activebackground": "#3a3a3a", "activeforeground": FG,
-    "font": ("Segoe UI", 10), "relief": "flat",
+    "font": ("Inter", 10), "relief": "flat",
     "width": 10, "cursor": "hand2", "bd": 0
 }
 
@@ -138,7 +138,7 @@ volume_slider = tk.Scale(
     command=on_volume_change,
     bg=BG, fg=FG_DIM, troughcolor="#333333",
     activebackground=FG, highlightthickness=0,
-    font=("Segoe UI", 8), sliderrelief="flat"
+    font=("Inter", 8), sliderrelief="flat"
 )
 volume_slider.set(50)
 volume_slider.pack(pady=10, fill="x", padx=40)
