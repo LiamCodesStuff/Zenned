@@ -25,7 +25,6 @@ root.title("Zenned")
 root.geometry("500x550")
 root.configure(bg=BG)
 
-# Stop with a clear message if VLC isn't installed
 if not player.VLC_AVAILABLE:
     root.withdraw()
     messagebox.showerror(
@@ -56,7 +55,6 @@ listbox.pack(pady=10, padx=20, fill="both", expand=True)
 for song in songs:
     listbox.insert(tk.END, song)
 
-# Friendly message in the list instead of an empty box
 if not songs:
     if os.path.isdir(MUSIC_FOLDER):
         listbox.insert(tk.END, "No MP3 files found in:")
@@ -115,7 +113,6 @@ def play_selected():
     selected = listbox.curselection()
     if selected:
         song_name = listbox.get(selected[0])
-        # Ignore clicks on the "no songs" message
         if song_name not in songs:
             return
         current_song_path = os.path.join(MUSIC_FOLDER, song_name)
@@ -134,7 +131,6 @@ def update_length():
 
 def toggle_pause():
     global is_paused
-    # Only pause/unpause when a song is actually playing or paused
     if not player.can_pause():
         return
     player.pause()
