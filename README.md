@@ -2,7 +2,6 @@
 
 Zenned is a simple desktop MP3 music player written in Python. It uses Tkinter for the window and VLC (through `python-vlc`) to play your songs.
 
-<!-- Add a screenshot: save it as screenshot.png in the repo root, then remove this comment. -->
 ![Zenned screenshot](screenshot.png)
 
 ## Features
