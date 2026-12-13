@@ -12,7 +12,6 @@ Zenned is a simple desktop MP3 music player written in Python. It uses Tkinter f
 - Progress bar you can drag to skip to a different part of the song
 - Current time and total song length shown under the progress bar
 - Volume slider
-- More features will be added in future updates 
 
 ## Requirements
 
