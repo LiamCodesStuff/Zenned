@@ -1,3 +1,23 @@
+# Python
 __pycache__/
+*.py[cod]
 *.pyc
+.venv/
+venv/
+env/
+
+# KDE folder settings
 .directory
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
+
+# Editors / IDEs
+.idea/
+.vscode/
+*.swp
+*~

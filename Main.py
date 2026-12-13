@@ -1,5 +1,6 @@
+import sys
 import tkinter as tk
-from tkinter import Listbox
+from tkinter import Listbox, messagebox
 import os
 import library
 import player
@@ -9,10 +10,31 @@ CARD = "#1a1a1a"
 FG = "#FFA500"
 FG_DIM = "#FFA500"
 
+# Change this to the folder where you have your songs.
+# You can also pass a folder on the command line (python Main.py /path/to/songs)
+# or set the ZENNED_MUSIC environment variable.
+MUSIC_FOLDER = os.path.expanduser("~/Music")
+if len(sys.argv) > 1:
+    MUSIC_FOLDER = sys.argv[1]
+elif os.environ.get("ZENNED_MUSIC"):
+    MUSIC_FOLDER = os.environ["ZENNED_MUSIC"]
+MUSIC_FOLDER = os.path.expanduser(MUSIC_FOLDER.strip().strip('"'))
+
 root = tk.Tk()
 root.title("Zenned")
 root.geometry("500x550")
 root.configure(bg=BG)
+
+# Stop with a clear message if VLC isn't installed
+if not player.VLC_AVAILABLE:
+    root.withdraw()
+    messagebox.showerror(
+        "VLC not found",
+        "Zenned needs VLC media player to play songs.\n\n"
+        "Install VLC from https://www.videolan.org/vlc/ and try again.\n"
+        "On Windows, 64-bit Python needs the 64-bit version of VLC."
+    )
+    sys.exit(1)
 
 title = tk.Label(root, text="Zenned", font=("Inter", 18, "bold"), bg=BG, fg=FG)
 title.pack(pady=(20, 2))
@@ -20,8 +42,6 @@ title.pack(pady=(20, 2))
 subtitle = tk.Label(root, text="An MP3 music player", font=("Inter", 12), bg=BG, fg=FG)
 subtitle.pack(pady=(0, 15))
 
-#Change this to the folder where you have your songs 
-MUSIC_FOLDER = "/home/liam/Music/MP3"
 songs = library.get_songs(MUSIC_FOLDER)
 
 listbox = Listbox(
@@ -35,6 +55,15 @@ listbox.pack(pady=10, padx=20, fill="both", expand=True)
 
 for song in songs:
     listbox.insert(tk.END, song)
+
+# Friendly message in the list instead of an empty box
+if not songs:
+    if os.path.isdir(MUSIC_FOLDER):
+        listbox.insert(tk.END, "No MP3 files found in:")
+    else:
+        listbox.insert(tk.END, "Music folder not found:")
+    listbox.insert(tk.END, MUSIC_FOLDER)
+    listbox.insert(tk.END, "See the README to change the music folder.")
 
 current_song_path = None
 song_length = 0
@@ -86,6 +115,9 @@ def play_selected():
     selected = listbox.curselection()
     if selected:
         song_name = listbox.get(selected[0])
+        # Ignore clicks on the "no songs" message
+        if song_name not in songs:
+            return
         current_song_path = os.path.join(MUSIC_FOLDER, song_name)
         player.play(current_song_path)
         root.after(300, lambda: update_length())
@@ -102,14 +134,18 @@ def update_length():
 
 def toggle_pause():
     global is_paused
+    # Only pause/unpause when a song is actually playing or paused
+    if not player.can_pause():
+        return
     player.pause()
     is_paused = not is_paused
     pause_btn.config(text="Unpause" if is_paused else "Pause")
 
 def stop_song():
-    global is_paused, song_length
+    global is_paused, song_length, current_song_path
     player.stop()
     is_paused = False
+    current_song_path = None
     pause_btn.config(text="Pause")
     progress.set(0)
     song_length = 0
