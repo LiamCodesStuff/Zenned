@@ -12,8 +12,7 @@ Zenned is a simple desktop MP3 music player written in Python. It uses Tkinter f
 - Progress bar you can drag to skip to a different part of the song
 - Current time and total song length shown under the progress bar
 - Volume slider
-- Dark theme with orange accents
-- Shows a friendly message instead of crashing if the music folder is missing or has no MP3s
+- More features will be added in future updates 
 
 ## Requirements
 
@@ -105,4 +104,4 @@ By default, Zenned looks for songs in your `Music` folder (`~/Music`, which is `
 
 A folder given on the command line is used first, then `ZENNED_MUSIC`, then the `MUSIC_FOLDER` setting.
 
-If the folder doesn't exist or has no MP3 files, the song list shows a message telling you so, and the buttons won't crash the app.
+If the folder doesn't exist or has no MP3 files, the song list shows a message telling you so.
